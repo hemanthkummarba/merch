@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Merch — Admin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">Merch — Admin</h1>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="login.html">User Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" id="authPanel">
+      <h2>Admin access</h2>
+      <p class="small">Enter admin password to unlock the user management panel.</p>
+      <div class="form-row">
+        <label class="label">Admin Password</label>
+        <input id="adminPass" class="input" type="password" placeholder="Admin password">
+      </div>
+      <div class="form-row">
+        <button id="unlockBtn">Unlock Admin</button>
+      </div>
+    </section>
+
+    <section class="panel" id="adminPanel" style="display:none;margin-top:18px;">
+      <h2>Manage users</h2>
+      <form id="addUserForm">
+        <div class="form-row">
+          <label class="label">Username</label>
+          <input id="username" class="input" required>
+        </div>
+        <div class="form-row">
+          <label class="label">Password</label>
+          <input id="password" class="input" type="password" required>
+        </div>
+        <div class="form-row">
+          <button type="submit">Add user</button>
+        </div>
+      </form>
+
+      <h3>Existing users</h3>
+      <table class="user-list">
+        <thead><tr><th>Username</th><th>Actions</th></tr></thead>
+        <tbody id="usersTbody"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // For demo purposes the admin password is hardcoded. Change for a real deployment.
+    const ADMIN_PASSWORD = 'admin123';
+    const unlockBtn = document.getElementById('unlockBtn');
+    const adminPass = document.getElementById('adminPass');
+    const adminPanel = document.getElementById('adminPanel');
+    const authPanel = document.getElementById('authPanel');
+    const usersTbody = document.getElementById('usersTbody');
+    const addUserForm = document.getElementById('addUserForm');
+
+    unlockBtn.addEventListener('click', async ()=>{
+      if(adminPass.value === ADMIN_PASSWORD){
+        authPanel.style.display='none';
+        adminPanel.style.display='block';
+        await merch.renderAdminList(usersTbody);
+      } else {
+        alert('Incorrect admin password');
+      }
+    });
+
+    addUserForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      try{
+        await merch.addUser(username,password, ADMIN_PASSWORD);
+        document.getElementById('username').value='';
+        document.getElementById('password').value='';
+        merch.renderAdminList(usersTbody);
+      } catch(err){
+        alert(err.error || 'Error adding user');
+      }
+    });
+  </script>
+</body>
+</html>

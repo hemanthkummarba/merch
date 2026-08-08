@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Merch — User</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">Merch — Dashboard</h1>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel center">
+      <h2 id="welcome">Welcome</h2>
+      <p id="info" class="small">This is a simple user dashboard. Data is stored locally for demo purposes.</p>
+      <div style="margin-top:12px;">
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    const welcome = document.getElementById('welcome');
+    const info = document.getElementById('info');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    (async ()=>{
+      const user = await merch.currentUser();
+      if(!user){
+        location.href='login.html';
+        return;
+      }
+      welcome.textContent = `Welcome, ${user}`;
+      info.textContent = 'You are logged in. This demo stores users in a server-side JSON file.';
+
+      logoutBtn.addEventListener('click', async ()=>{
+        await merch.logout();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Merch — Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">Merch — Login</h1>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>User Login</h2>
+      <form id="loginForm">
+        <div class="form-row">
+          <label class="label">Username</label>
+          <input id="username" class="input" required>
+        </div>
+        <div class="form-row">
+          <label class="label">Password</label>
+          <input id="password" class="input" type="password" required>
+        </div>
+        <div class="form-row">
+          <button type="submit">Login</button>
+        </div>
+      </form>
+      <p class="small">If you don't have an account, ask an admin to add you via the Admin page.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    loginForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      try{
+        await merch.loginUser(username,password);
+        location.href='user.html';
+      } catch(err){
+        alert(err.error || 'Login failed');
+      }
+    });
+  </script>
+</body>
+</html>
